@@ -1,42 +1,158 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* General body and app container styling */
+body {
+  margin: 0; /* Remove default body margin */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f2f5; /* Light gray background for the entire page */
+}
+
+.app-container {
+  max-width: 1200px; /* Max width for the content */
+  margin: 0 auto; /* Center the container horizontally */
+  padding: 20px; /* Padding around the content */
+}
+
+/* Header styling */
+.app-header {
+  background-color: #2c3e50; /* Dark blue/gray background for the header */
+  color: white; /* White text for the header */
+  padding: 20px 0; /* Vertical padding */
+  text-align: center; /* Center the text */
+  margin-bottom: 30px; /* Space below the header */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+.app-header h1 {
+  margin: 0; /* Remove default margin for h1 */
+  font-size: 2.5em; /* Large font size for the title */
+  letter-spacing: 2px; /* Spacing between letters */
+}
+
+.app-header p {
+  margin: 5px 0 0; /* Margin for the subtitle */
+  font-size: 1.1em; /* Font size for the subtitle */
+  opacity: 0.8; /* Slightly transparent subtitle */
+}
+
+/* Starship grid layout */
+.starships-grid {
+  display: grid; /* Use CSS Grid for layout */
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(250px, 1fr)
+  ); /* Responsive columns */
+  gap: 20px; /* Space between grid items */
+  padding: 0 20px; /* Padding on the sides of the grid */
+}
+
+/* Starship Card Styling (from StarshipCard.jsx, but defined here for consistency) */
+/* Assuming StarshipCard component has a div with class 'starship-card' */
+.starship-card {
+  background-color: #4a6572; /* Dark teal/gray background for cards */
+  color: white; /* White text for cards */
+  padding: 20px; /* Padding inside cards */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Smooth transition for hover effects */
+  text-align: center; /* Center text within cards */
+  display: flex; /* Use flexbox to center content vertically */
+  flex-direction: column; /* Stack content vertically */
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  min-height: 120px; /* Minimum height for cards */
+}
+
+.starship-card:hover {
+  transform: translateY(-5px); /* Lift card slightly on hover */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); /* Enhanced shadow on hover */
+}
+
+.starship-card h2 {
+  font-size: 1.5em; /* Larger font for starship name */
+  margin: 0 0 10px; /* Margin below the name */
+  font-weight: bold; /* Bold font weight */
+}
+
+/* Hide other details if you only want the name on the cards as shown in the image */
+.starship-card p {
+  display: none; /* Hide paragraphs (model, crew, etc.) to match the image */
+}
+
+/* Loading indicator styling */
+.loading-indicator {
   text-align: center;
+  margin-top: 30px;
+  font-size: 1.2em;
+  color: #555; /* Darker gray for loading text */
+  display: flex; /* Use flexbox for spinner and text alignment */
+  align-items: center; /* Align items vertically */
+  justify-content: center; /* Center content horizontally */
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.spinner {
+  animation: spin 1s linear infinite; /* Spin animation */
+  width: 2em; /* Size of the spinner */
+  height: 2em; /* Size of the spinner */
+  margin-right: 10px; /* Space between spinner and text */
+  stroke: #4a6572; /* Color of the spinner (dark teal/gray) */
 }
 
-@keyframes logo-spin {
-  from {
+@keyframes spin {
+  0% {
     transform: rotate(0deg);
   }
-  to {
+  100% {
     transform: rotate(360deg);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* Load More button styling */
+.load-button {
+  background-color: #2c3e50; /* Dark blue/gray background */
+  color: white; /* White text */
+  border: none; /* No border */
+  padding: 15px 30px; /* Padding for the button */
+  font-size: 1.1em; /* Larger font size */
+  border-radius: 5px; /* Slightly rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out; /* Smooth transitions */
+  margin-top: 30px; /* Space above the button */
 }
 
-.card {
-  padding: 2em;
+.load-button:hover:not(:disabled) {
+  background-color: #34495e; /* Slightly lighter on hover */
+  transform: translateY(-2px); /* Lift button slightly on hover */
 }
 
-.read-the-docs {
-  color: #888;
+.load-button:disabled {
+  background-color: #cccccc; /* Grayed out when disabled */
+  cursor: not-allowed; /* Not-allowed cursor when disabled */
+}
+
+/* All loaded message styling */
+p[style*="color: rgb(0, 204, 0)"] {
+  /* Target the inline style for the 'All loaded!' message */
+  margin-top: 30px;
+  font-size: 1.2em;
+  color: #28a745 !important; /* Override inline green with a standard green */
+  font-weight: bold;
+}
+
+/* Error indicator styling (from inline style in App.jsx, but defined here for consistency) */
+div[style*="color: red"] {
+  /* Target the inline style for the error message */
+  text-align: center;
+  color: #dc3545 !important; /* Standard red for error */
+  font-weight: bold;
+  padding: 10px;
+  margin-bottom: 20px; /* Space below the error message */
+  background-color: #ffeaea; /* Light red background */
+  border: 1px solid #dc3545; /* Red border */
+  border-radius: 5px; /* Rounded corners */
+  max-width: 800px; /* Max width for error box */
+  margin-left: auto;
+  margin-right: auto;
 }
